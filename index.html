@@ -171,10 +171,6 @@ a{color:var(--tint)}
 .task .pc{flex:none;font:800 32px/1 var(--round);letter-spacing:-.03em;padding:13px 11px;border-radius:14px;background:var(--c);color:#1C1C1E}
 .task h2{font:600 21px/1.25 var(--round)}
 .task>p{margin-top:14px}
-.task h3{font:600 17px/1.3 var(--round);margin:20px 0 8px}
-.task ol{padding-left:24px}
-.task li{padding:4px 0 4px 4px}
-.task li::marker{font-weight:700;color:var(--tint)}
 
 /* About */
 .prose p+p{margin-top:12px}
@@ -255,7 +251,7 @@ dialog::backdrop{background:rgba(0,0,0,.42)}
         </a>
         <div>
           <h2>Our class map</h2>
-          <p>Do your fieldwork here, and submit it here. Explore Hong Kong, then add your own photos, sound clips and 360° views.</p>
+          <p>Explore Hong Kong, then add your own photos, sound clips and 360° views.</p>
           <div class="btns"><a class="btn main" href="#map">Explore the map</a><a class="btn" href="#map-add">Add a place</a></div>
         </div>
       </div>
@@ -270,7 +266,7 @@ dialog::backdrop{background:rgba(0,0,0,.42)}
       <a class="w plain grade" href="#assignments">
         <h2>How you’re graded</h2>
         <div class="bar" data-bar></div>
-        <p class="small">A presentation, a photo essay and a video essay. See how to do each one.</p>
+        <p class="small">A presentation, a photo essay and a video essay.</p>
       </a>
       <a class="w plain prog" href="#readings">
         <svg class="ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="29"/><circle id="ring" cx="34" cy="34" r="29" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
@@ -385,9 +381,9 @@ const WEEKS = [
     about:"Henri Lefebvre argued that the people who live in a city, not just its elites, should shape its space. We look at how Hong Kong communities assert that right, and at the shared resources that citizens use and sometimes fight to protect.",
     ideas:["Space and place","Everyday life","The right to the city","Urban commons"],
     places:["Protests over redevelopment","Public squares, parks, streets and markets"],
-    task:"<strong>Introduction to the photo essay.</strong> See <a href='#assignments'>how it works</a>.",
+    task:"<strong>Introduction to the photo essay.</strong> Instructions will be provided in class.",
     task2:"<strong>Mapping exercise.</strong> In teams, you mark up a map of a dense district such as Sham Shui Po, separating community spaces (playgrounds, street markets, temples) from privatised or commercial ones (malls, gated areas). Then discuss: how do residents create community in a vertical city, and which spaces feel like commons?",
-    map:{text:"Have a look around before you start your photo essay.", label:"Explore the map", to:"map"},
+    map:{text:"See how everyday Hong Kong looks on our class map.", label:"Explore the map", to:"map"},
     readings:[
       {a:"Harvey, David", t:"‘The Right to the City’, <i>New Left Review</i> (2008)"},
       {a:"de Certeau, Michel", t:"<i>The Practice of Everyday Life</i> (1980)", d:"‘Walking in the City’"}]},
@@ -399,7 +395,7 @@ const WEEKS = [
     about:"Barrie Shelton calls Hong Kong a ‘volumetric’ city. We follow its planning history from the colonial grid in Central to the New Territories new towns, and see how tight space led to inventive uses of it.",
     ideas:["Density and verticality","The volumetric city","Communities within density","The street market as a commons"],
     places:["Public housing estates","Wet markets","Tong lau (shophouses)","Rooftop and podium gardens"],
-    task:"<strong>Introduction to the video essay.</strong> See <a href='#assignments'>how it works</a>.",
+    task:"<strong>Introduction to the video essay.</strong> Instructions will be provided in class.",
     task2:"<strong>Digital Arts Design Lab.</strong>",
     readings:[
       {a:"Shelton, Barrie, Justyna Karakiewicz & Thomas Kvan", t:"<i>The Making of Hong Kong: From Vertical to Volumetric</i> (2011)"}]},
@@ -464,17 +460,18 @@ const WEEKS = [
     ideas:[], places:[], task:"Student presentations.", readings:[]}
 ];
 
-/* Change each "due" line when you have a date. */
+/* Change each "due" line when you have a date.
+   To add a button to an assignment, put this after its help text:
+   , btns:[["Open the class map","map"]]  */
 const TASKS = [
   { pc:30, c:"#F7B24A", title:"Tutorial presentation and discussion", due:"Date to be announced",
     help:"Introduced in the <a href='#week-2'>Week 2 tutorial</a>, Thu 21 Jan." },
 
   { pc:30, c:"#5FB6E5", title:"Photo essay", due:"Date to be announced",
-    help:"Introduced in the <a href='#week-4'>Week 4 tutorial</a>, Thu 4 Feb. <a href='#week-7'>Week 7</a> covers visual methods and <a href='#week-8'>Week 8</a> covers field observation.",
+    help:"Instructions will be provided in the <a href='#week-4'>Week 4 tutorial</a>, Thu 4 Feb." },
 
   { pc:40, c:"#E58FBF", title:"Video and reflexive essay", due:"Date to be announced",
-    help:"Introduced in the <a href='#week-6'>Week 6 tutorial</a>, Thu 18 Feb. <a href='#week-7'>Week 7</a> covers film and the city, and <a href='#week-11'>Week 11</a> covers storytelling.",
-  
+    help:"Instructions will be provided in the <a href='#week-6'>Week 6 tutorial</a>, Thu 18 Feb." }
 ];
 
 const ESSENTIAL = [
@@ -624,7 +621,7 @@ function weekHTML(n){
   const i = WEEKS.findIndex(w => w.n === n), w = WEEKS[i], prev = WEEKS[i - 1], nxt = WEEKS[i + 1];
   const pager = `<div class="pager">${prev ? `<a class="btn" href="#week-${prev.n}">Week ${prev.n}</a>` : "<span></span>"}${nxt ? `<a class="btn" href="#week-${nxt.n}">Week ${nxt.n}</a>` : ""}</div>`;
   const head = `<div class="top" style="--c:${color(w)}"><p>Week ${w.n}</p><h2>${w.title}</h2><p class="q">${w.off || w.q}</p></div>`;
-  if (w.off) return `${head}<div class="body"><p>Use the break to catch up on readings or work on your projects.</p><div class="btns"><a class="btn main" href="#map-add">Add to the class map</a><a class="btn" href="#readings">See all readings</a></div>${pager}</div>`;
+  if (w.off) return `${head}<div class="body"><p>Use the break to catch up on readings or work on your projects.</p><div class="btns"><a class="btn main" href="#readings">See all readings</a></div>${pager}</div>`;
   const chips = (title, list) => list.length ? `<h3>${title}</h3><ul class="chips">${list.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
   return `${head}<div class="body">
     <ul class="group">
@@ -646,7 +643,6 @@ document.querySelectorAll("[data-bar]").forEach(b => b.innerHTML = TASKS.map(t =
 $("tasks").innerHTML = TASKS.map(t => `<article class="task" style="--c:${t.c}">
   <header><span class="pc">${t.pc}%</span><div><h2>${t.title}</h2><p class="small">Due: ${t.due}</p></div></header>
   <p>${t.help}</p>
-  ${t.steps ? `<h3>${t.stepsTitle}</h3><ol>${t.steps.map(s => `<li>${s}</li>`).join("")}</ol>` : ""}
   ${t.btns ? `<div class="btns">${t.btns.map((b, i) => `<a class="btn ${i ? "" : "main"}" href="#${b[1]}">${b[0]}</a>`).join("")}</div>` : ""}
 </article>`).join("");
 $("p-week").innerHTML = WEEKS.filter(w => w.readings && w.readings.length).map(w => `<h2 class="h">Week ${w.n}: ${w.title}</h2>${readingList(w)}`).join("");
@@ -732,5 +728,8 @@ sheet.addEventListener("touchstart", e => { y0 = $("sheetbody").scrollTop <= 0 ?
 sheet.addEventListener("touchend", e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 110) sheet.close(); });
 route();
 </script>
+
+<!-- Pre-class games and post-class quizzes -->
+<script src="play.js"></script>
 </body>
 </html>

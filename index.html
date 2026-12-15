@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City Cultures (CUS3322)</title>
+<meta name="description" content="CUS3322 City Cultures, Lingnan University, Term 2 2026–27. Weekly topics, readings and assignments.">
+<meta name="theme-color" content="#2468B8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232468B8'/><rect x='5' y='14' width='6' height='18' fill='%23F7B24A'/><rect x='13' y='7' width='6' height='25' fill='%23F2836B'/><rect x='21' y='11' width='6' height='21' fill='%237CCB92'/></svg>">
+<style>
+:root{
+  --bg:#F2F2F7; --card:#fff; --ink:#000; --ink2:rgba(60,60,67,.78); --sep:rgba(60,60,67,.18);
+  --fill:rgba(118,118,128,.13); --tint:#006B4A; --on-tint:#fff; --bar:rgba(255,255,255,.78); --seg:#fff;
+  --water:#12394A;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000; --card:#1C1C1E; --ink:#fff; --ink2:rgba(235,235,245,.68); --sep:rgba(110,110,116,.5);
+  --fill:rgba(118,118,128,.28); --tint:#4FD1A0; --on-tint:#00251A; --bar:rgba(34,34,36,.78); --seg:#636366;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--sans);-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:var(--tint)}
+:focus-visible{outline:3px solid #0A84FF;outline-offset:2px;border-radius:8px}
+
+/* Page frame */
+.page{max-width:1080px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 16px 0}
+.page>h1{font:700 34px/1.15 var(--round);letter-spacing:-.01em;margin:0 4px 18px}
+.narrow{max-width:720px}
+.h{font:600 20px/1.3 var(--round);margin:30px 4px 10px}
+.small{font-size:15px;color:var(--ink2)}
+
+/* Tab bar: bottom on phones and tablets, top on laptops */
+.tabs{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
+  display:flex;width:min(440px,calc(100% - 24px));padding:5px;border-radius:32px;background:var(--bar);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+  box-shadow:0 0 0 .5px var(--sep),0 8px 28px rgba(0,0,0,.16)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:27px;
+  font-size:11px;font-weight:600;color:var(--ink);text-decoration:none}
+.tabs a[aria-current]{background:var(--fill);color:var(--tint)}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Home: skyline */
+.hero{color:#fff;background:linear-gradient(#2468B8,#A9D8F5)}
+.hero.dusk{background:linear-gradient(#34356F,#8A4F80 55%,#EE9A72)}
+.hero.night{background:linear-gradient(#0A1233,#2C3C78)}
+.intro{max-width:1080px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 20px 8px}
+.intro h1{font:800 clamp(46px,12vw,92px)/.98 var(--round);letter-spacing:-.03em}
+.intro p{max-width:32em;margin-top:12px;font-size:18px}
+.intro .code{font-weight:600;margin:0 0 8px;font-size:16px}
+.skywrap{background:linear-gradient(transparent calc(100% - 42px),var(--water) 0)}
+.sky{display:flex;max-width:1080px;margin:0 auto;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.sky::-webkit-scrollbar{display:none}
+.sky a{flex:1 0 48px;color:#fff;text-decoration:none;text-align:center;display:flex;flex-direction:column}
+.sky svg{display:block;width:100%;height:clamp(160px,20vw,210px);transform-origin:bottom;transition:transform .25s}
+.sky a:hover svg{transform:scaleY(1.04)}
+.sky b{height:42px;display:grid;place-items:center;font:600 16px var(--round)}
+.sky b span{min-width:30px;line-height:28px;border-radius:14px}
+.sky a[aria-current] b span{background:#fff;color:#12394A}
+.win{fill:#fff;opacity:.5}
+.dusk .lit,.night .lit{fill:#FFE9A8;opacity:1}
+.night .win:not(.lit){opacity:.16}
+.night .tower{filter:brightness(.78)}
+.legend{background:var(--water);padding:2px 20px 60px;font-size:15px}
+.legend p{max-width:1040px;margin:0 auto}
+@media (prefers-reduced-motion:no-preference){
+  .rise .sky svg{animation:rise .7s cubic-bezier(.2,.9,.3,1.1) backwards;animation-delay:calc(var(--i)*45ms)}
+  @keyframes rise{from{transform:scaleY(0)}}
+  dialog[open]{animation:up .38s cubic-bezier(.32,.72,0,1)}
+  @keyframes up{from{transform:translateY(100%)}}
+}
+
+/* Home: widgets */
+.widgets{max-width:1080px;margin:-42px auto 0;padding:0 16px;display:grid;gap:14px;position:relative}
+.w{background:var(--card);border-radius:24px;padding:20px}
+.w h2{font:600 20px/1.25 var(--round)}
+.next .big{font:700 32px/1.1 var(--round);letter-spacing:-.01em;margin:4px 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:11px 18px;border-radius:24px;font-weight:600;font-size:16px;text-decoration:none;background:var(--fill);color:var(--tint)}
+.btn.main{background:var(--tint);color:var(--on-tint)}
+.sat{background:#F7C95C;color:#1C1C1E}
+.sat ul{margin:12px 0}
+.sat li{padding:9px 0;border-top:1px solid rgba(0,0,0,.16);font-weight:600}
+.plain{color:inherit;text-decoration:none;display:block}
+.prog{display:flex;align-items:center;gap:16px}
+.ring{width:68px;height:68px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke:var(--fill)}
+.ring circle+circle{stroke:var(--tint);stroke-linecap:round;transition:stroke-dashoffset .4s}
+
+/* 100% bar */
+.bar{display:flex;gap:3px;height:46px;margin:14px 0 10px}
+.bar span{display:grid;place-items:center;font:700 16px var(--round);color:#1C1C1E}
+.bar span:first-child{border-radius:12px 0 0 12px}
+.bar span:last-child{border-radius:0 12px 12px 0}
+
+/* Grouped lists */
+.group{background:var(--card);border-radius:14px;overflow:hidden}
+.group>li,.group>.row{position:relative;display:flex;gap:12px;padding:12px 16px}
+.group>li+li::before,.group>.row+.row::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:1px solid var(--sep)}
+.kv{justify-content:space-between}
+.kv span:last-child{color:var(--ink2);text-align:right}
+
+/* Weeks */
+.weeks a.row{align-items:center;text-decoration:none;color:inherit}
+.weeks a.row+.row::before{left:64px}
+.weeks a.row:active,.weeks a.row:hover{background:var(--fill)}
+.num{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#1C1C1E;font:700 17px var(--round)}
+.row .t{flex:1;min-width:0;font-weight:500;line-height:1.3}
+.row .t small{display:block;font-size:14px;font-weight:400;color:var(--ink2);margin-top:2px}
+.tag{flex:none;font-size:13px;font-weight:600;padding:3px 9px;border-radius:12px;background:var(--fill)}
+.pane{display:none}
+
+/* Week detail */
+.top{background:var(--c);color:#1C1C1E;padding:26px 20px 24px}
+.top p{font-weight:600}
+.top h2{font:700 28px/1.15 var(--round);letter-spacing:-.01em;margin:4px 48px 14px 0}
+.top .q{font:500 19px/1.4 var(--round)}
+.body{padding:18px 16px 28px}
+.body h3{font:600 18px/1.3 var(--round);margin:26px 4px 9px}
+.body>p{margin:18px 4px 0;max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--card);border-radius:18px;padding:7px 13px;font-size:15px}
+.pager{display:flex;justify-content:space-between;margin-top:28px}
+
+/* Readings */
+.read{display:flex;gap:13px;flex:1;cursor:pointer}
+.read input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--ink2);border-radius:50%;cursor:pointer}
+.read input:checked{border-color:var(--tint);background:var(--tint) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 10.5l3 3 6-7'/></svg>")}
+.bk small{display:block;font-size:15px;color:var(--ink2)}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:3px;margin:20px 0 4px}
+.seg button{flex:1;text-align:center;padding:8px 4px;border-radius:8px;font-size:15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--seg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+/* Assignments */
+.task{background:var(--card);border-radius:20px;padding:20px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.task .pc{grid-row:span 3;font:800 40px/1 var(--round);letter-spacing:-.03em;padding:12px;border-radius:14px;background:var(--c);color:#1C1C1E;align-self:start}
+.task h2{font:600 20px/1.25 var(--round)}
+.task p a{font-weight:600}
+
+/* About */
+.prose p+p{margin-top:12px}
+.prose{background:var(--card);border-radius:14px;padding:18px}
+footer{max-width:1080px;margin:36px auto 0;padding:0 20px;font-size:14px;color:var(--ink2)}
+
+/* Phone sheet */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:90vh;max-height:90dvh;overflow:hidden;border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.42)}
+.scroll{overflow-y:auto;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+.grab{position:absolute;z-index:1;top:7px;left:50%;margin-left:-18px;width:36px;height:5px;border-radius:3px;background:rgba(0,0,0,.28)}
+.close{position:absolute;z-index:1;top:16px;right:14px;width:44px;height:44px;display:grid;place-items:center}
+.close span{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.14);color:#1C1C1E;display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1}
+
+@media (min-width:640px){
+  .widgets{grid-template-columns:1fr 1fr}
+  .next{grid-column:1/-1}
+}
+@media (min-width:960px){
+  body{padding-bottom:56px}
+  .tabs{bottom:auto;top:14px;width:auto}
+  .tabs a{flex-direction:row;gap:7px;padding:9px 17px;font-size:15px}
+  .tabs svg{width:20px;height:20px}
+  .page{padding-top:104px}
+  .intro{padding-top:108px}
+  .widgets{grid-template-columns:1.5fr 1fr 1fr}
+  .next{grid-column:auto;grid-row:span 2}
+  .sat{grid-column:span 2}
+  .split{display:grid;grid-template-columns:370px 1fr;gap:22px;align-items:start}
+  .pane{display:block;position:sticky;top:88px;max-height:calc(100vh - 112px);overflow-y:auto;border-radius:20px;background:var(--card)}
+  .pane .chips li,.pane .group{background:var(--bg)}
+  .weeks a.row[aria-current]{background:var(--fill)}
+}
+</style>
+</head>
+<body>
+
+<nav class="tabs" aria-label="Main">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Home</a>
+  <a href="#weeks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>Weeks</a>
+  <a href="#assignments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Assignments</a>
+  <a href="#readings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.6-4.800-2-8-2v13c3.200 0 6 .4 8 2 2-1.600 4.800-2 8-2V5c-3.200 0-6 .4-8 2zM12 7v13"/></svg>Readings</a>
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.01"/></svg>About</a>
+</nav>
+
+<main>
+  <section id="v-home">
+    <div class="hero rise" id="hero">
+      <div class="intro">
+        <p class="code">CUS3322, Term 2, 2026–27</p>
+        <h1 tabindex="-1">City Cultures</h1>
+        <p>Fourteen weeks of looking closely at cities, starting with the one outside your window.</p>
+      </div>
+      <div class="skywrap"><div class="sky" id="sky"></div></div>
+      <div class="legend"><p>Tap a tower to open that week. Flags mark weeks with a tutorial. Parks are reading weeks.</p></div>
+    </div>
+    <div class="widgets">
+      <div class="w next" id="next"></div>
+      <div class="w sat">
+        <h2>Keep two Saturdays free</h2>
+        <ul>
+          <li>Neighbourhood visit led by the instructor, 3 hours</li>
+          <li>Field trip, 3 hours</li>
+        </ul>
+        <p>Both are compulsory and outside class time, usually on a Saturday. We will discuss and confirm the dates in the first two weeks.</p>
+      </div>
+      <a class="w plain" href="#assignments">
+        <h2>How you’re graded</h2>
+        <div class="bar" data-bar></div>
+        <p class="small">All coursework</p>
+      </a>
+      <a class="w plain prog" href="#readings">
+        <svg class="ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="29"/><circle id="ring" cx="34" cy="34" r="29" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+        <span><h2>Your readings</h2><span class="small" data-count></span></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="v-weeks" class="page" hidden>
+    <h1 tabindex="-1">Weeks</h1>
+    <div class="split">
+      <div class="group weeks" id="weeklist"></div>
+      <div class="pane" id="pane"></div>
+    </div>
+  </section>
+
+  <section id="v-assignments" class="page narrow" hidden>
+    <h1 tabindex="-1">Assignments</h1>
+    <p style="margin:0 4px">Your grade is 100% continuous assessment, in three parts.</p>
+    <div class="bar" data-bar></div>
+    <div id="tasks"></div>
+  </section>
+
+  <section id="v-readings" class="page narrow" hidden>
+    <h1 tabindex="-1">Readings</h1>
+    <p style="margin:0 4px"><span data-count></span>. Ticks are saved on this device only.</p>
+    <div class="seg" id="seg" role="group" aria-label="Choose a reading list">
+      <button aria-pressed="true" data-p="p-week">By week</button>
+      <button aria-pressed="false" data-p="p-req">Essential</button>
+      <button aria-pressed="false" data-p="p-more">Further</button>
+    </div>
+    <div id="p-week"></div>
+    <div id="p-req" hidden></div>
+    <div id="p-more" hidden></div>
+  </section>
+
+  <section id="v-about" class="page narrow" hidden>
+    <h1 tabindex="-1">About</h1>
+    <div id="about"></div>
+  </section>
+</main>
+
+<footer>This site summarises the course outline. The full official outline is on Moodle.</footer>
+
+<dialog id="sheet" aria-label="Week details">
+  <span class="grab"></span>
+  <button class="close" id="close" aria-label="Close"><span aria-hidden="true">✕</span></button>
+  <div class="scroll" id="sheetbody"></div>
+</dialog>
+
+<noscript><p style="padding:20px">Please turn on JavaScript to see the weekly schedule, or open the course outline on Moodle.</p></noscript>
+
+<script>
+/* =====================================================================
+   COURSE CONTENT: edit this part. Dates are YEAR-MONTH-DAY.
+   ===================================================================== */
+
+const WEEKS = [
+  { n:1, title:"Introduction", lecture:"2027-01-13", note:"Add-drop period",
+    q:"What are ‘city cultures’, and why do they matter?",
+    about:"An overview of urban cultural studies and the historical origins of urban studies. We treat cities as both cultural products and cultural sites, and ask why contemporary urban life is so challenging to understand.",
+    ideas:["Urban cultural studies","Cities as cultural products","Cities as cultural sites"],
+    places:["Hong Kong, from colony to global city"],
+    readings:[
+      {a:"Miles, Malcolm, Tim Hall & Iain Borden (eds.)", t:"<i>The City Cultures Reader</i> (2004)", d:"Introduction and a selected classic essay, e.g. Georg Simmel, ‘The Metropolis and Mental Life’"},
+      {a:"Stevenson, Deborah", t:"<i>Cities and Urban Cultures</i> (2003)", d:"Ch. 1, ‘City Cultures’"}]},
+
+  { n:2, title:"Modernity and the Metropolis", lecture:"2027-01-20", tutorial:"2027-01-21",
+    q:"How did the modern city change the way people live together?",
+    about:"The rise of the industrial metropolis in the 19th and 20th centuries, and its cultural impact. Early urban theorists argued that a city’s size and density create new kinds of social relationships.",
+    ideas:["Urban alienation and innovation","The flâneur, or city wanderer","Louis Wirth, ‘Urbanism as a Way of Life’"],
+    places:["Central and Victoria City in the 1900s","London and Chicago as industrial cities"],
+    task:"Introduction to the assignments.",
+    readings:[
+      {a:"Stevenson, Deborah", t:"<i>Cities and Urban Cultures</i> (2003)", d:"Ch. 2, ‘The Emergence of the Industrial City’"},
+      {a:"Hannigan, John", t:"<i>Fantasy City: Pleasure and Profit in the Postmodern Metropolis</i> (1998)", d:"Introduction"},
+      {a:"Benjamin, Walter", t:"<i>Charles Baudelaire: A Lyric Poet in the Era of High Capitalism</i> (1968)", d:"Ch. 2, ‘The Flâneur’"}]},
+
+  { n:3, title:"Postmodern Urbanism and Global Cities", lecture:"2027-01-27",
+    q:"What happens to a city when it runs on consumption and image?",
+    about:"The postmodern city is shaped by globalization, consumerism and fragmented space. We trace the shift to service economies, and how skylines, shopping malls, cinema and advertising shape a city’s identity.",
+    ideas:["The global city","Saskia Sassen on world cities","Cultural consumption","Urban representation"],
+    places:["Hong Kong after the 1980s, from manufacturing to services","Megamalls such as Harbour City","Festival marketplaces"],
+    readings:[
+      {a:"Mathews, Gordon & Lui Tai-lok (eds.)", t:"<i>Consuming Hong Kong</i> (2001)"},
+      {a:"Hannigan, John", t:"<i>Fantasy City</i> (1998)", d:"Chapter ‘Postmodern Metropolis’"}]},
+
+  { n:4, title:"Space, Place and the ‘Right to the City’", lecture:"2027-02-03", tutorial:"2027-02-04",
+    q:"Who gets to shape the city?",
+    about:"Henri Lefebvre argued that the people who live in a city, not just its elites, should shape its space. We look at how Hong Kong communities assert that right, and at the shared resources that citizens use and sometimes fight to protect.",
+    ideas:["Space and place","Everyday life","The right to the city","Urban commons"],
+    places:["Protests over redevelopment","Public squares, parks, streets and markets"],
+    task:"Mapping exercise. In teams, you mark up a map of a dense district such as Sham Shui Po, separating community spaces (playgrounds, street markets, temples) from privatised or commercial ones (malls, gated areas). Then discuss: how do residents create community in a vertical city, and which spaces feel like commons?",
+    readings:[
+      {a:"Harvey, David", t:"‘The Right to the City’, <i>New Left Review</i> (2008)"},
+      {a:"de Certeau, Michel", t:"<i>The Practice of Everyday Life</i> (1980)", d:"‘Walking in the City’"}]},
+
+  { n:5, title:"Reading week", off:"No class on Wed 10 Feb or Thu 11 Feb" },
+
+  { n:6, title:"Hong Kong’s Urban Landscape: From Vertical City to Community Spaces", lecture:"2027-02-17", tutorial:"2027-02-18",
+    q:"How do people make community in one of the densest cities on earth?",
+    about:"Barrie Shelton calls Hong Kong a ‘volumetric’ city. We follow its planning history from the colonial grid in Central to the New Territories new towns, and see how tight space led to inventive uses of it.",
+    ideas:["Density and verticality","The volumetric city","Communities within density","The street market as a commons"],
+    places:["Public housing estates","Wet markets","Tong lau (shophouses)","Rooftop and podium gardens"],
+    task:"Digital Arts Design Lab.",
+    readings:[
+      {a:"Shelton, Barrie, Justyna Karakiewicz & Thomas Kvan", t:"<i>The Making of Hong Kong: From Vertical to Volumetric</i> (2011)"}]},
+
+  /* The Word outline says Mar 24 for Week 7. Feb 24 fits the sequence. */
+  { n:7, title:"Visualizing City Cultures", lecture:"2027-02-24",
+    q:"How can we see a city, and tell its story?",
+    about:"An introduction to visual ethnography and creative media. By making images and films of your city, you reflect critically on urban experience. Think of your photo essay and video as your own ‘right to the city’: your vision of Hong Kong.",
+    ideas:["Visual ethnography","Street photography","Documentary film","The cinematic city"],
+    places:["Fan Ho’s photographs of 1950s Hong Kong","Segments from Evans Chan’s ‘Invisible City’","A scene from ‘Chungking Express’"],
+    readings:[
+      {a:"Rose, Gillian", t:"<i>Visual Methodologies: An Introduction to Research with Visual Materials</i> (2016)"},
+      {a:"Clarke, David B. (ed.)", t:"<i>The Cinematic City</i> (1997)"}]},
+
+  { n:8, title:"Sham Shui Po: Everyday Life, Markets and Urban Commons", lecture:"2027-03-03",
+    q:"What can a street market tell you about a neighbourhood?",
+    about:"Sham Shui Po as a living example of everyday urban culture. You get guidance on field observation, photography and note-taking to use during the trip.",
+    ideas:["Markets as support networks","Grassroots creativity","Poverty and gentrification","Field observation"],
+    places:["Interactions in wet markets","How elderly people, migrants and street vendors use public space","Hip cafes among old shops"],
+    readings:[]},
+
+  { n:9, title:"Urban Change and Community in Hong Kong", lecture:"2027-03-10",
+    q:"When a district is renewed, who gains and who has to leave?",
+    about:"We connect our findings from Sham Shui Po to urban renewal across Hong Kong. Redevelopment often displaces working-class residents and erases local culture, but communities respond, from protest to heritage preservation.",
+    ideas:["Urban renewal","Gentrification","Displacement","Heritage preservation movements"],
+    places:["Kwun Tong Town Centre redevelopment","Star Ferry and Queen’s Pier protests","Blue House Cluster, Wan Chai"],
+    readings:[
+      {a:"Sham, Desmond", t:"‘Imagining a New Urban Commons: Heritage Preservation as/and Community Movements in Hong Kong’, <i>Asia Research Institute Working Paper Series 260</i> (2017)", u:"https://ari.nus.edu.sg/publications/wps-260-imagining-a-new-urban-commons-heritage-preservation-asand-community-movements-in-hong-kong"}]},
+
+  { n:10, title:"Kwun Tong: Urban Redevelopment and Community Space", lecture:"2027-03-17",
+    q:"What survives when an old district is rebuilt?",
+    about:"Kwun Tong was a 1960s industrial hub and blue-collar community before its massive renewal began in the 2000s. Your task is to observe how the new development uses space, and to look for signs of community life persisting.",
+    ideas:["Corporate plazas and old alleys","Top-down redevelopment","Temporary urban commons"],
+    places:["The new Kwun Tong Town Centre","Street vendors and nearby public housing at the edges","Fly the Flyover venues"],
+    readings:[]},
+
+  { n:11, title:"Community Storytelling and Identity in the City", lecture:"2027-03-24",
+    q:"Whose stories become the city’s memory?",
+    about:"Storytelling helps communities form and claim an identity. We consider oral histories, neighbourhood folklore, community newsletters and social media, and how marginalized communities use them to claim their place in the city.",
+    ideas:["Collective memory (Christine Boyer)","Oral history","Urban folklore","Claiming a place in the city"],
+    places:["Photo exhibitions of estate life","South Asian and Filipino communities","Memories of the Star Ferry Pier and Kowloon Walled City","Facebook groups about old Hong Kong"],
+    readings:[
+      {a:"Mathews, Gordon", t:"‘Cultural Identity and Consumption in Post-Colonial Hong Kong’ (2001)"},
+      {a:"Boyer, M. Christine", t:"<i>The City of Collective Memory</i> (1996)"}]},
+
+  { n:12, title:"Community Arts and Urban Creativity", lecture:"2027-03-31",
+    q:"Can art give a neighbourhood its voice back?",
+    about:"Artists and residents can work together to transform community spaces. We compare bottom-up community arts with top-down ‘artwashing’, where corporate public art may not engage local people at all.",
+    ideas:["Creative placemaking","Commoning through art","Artwashing"],
+    places:["Woofer Ten, Yau Ma Tei","People’s Pitch, Kwun Tong","Ping Che Village School Art Festival"],
+    readings:[
+      {a:"Zeng, Hong & Kimburley Choi", t:"‘Commoning Art for Sustainable Engagement with Hong Kong’s Existential Crises: The Case of the Tak Cheong Lane Vegetarian Cooperative’, <i>Cultural Studies</i> (2025)"}]},
+
+  { n:13, title:"Reading week", off:"No class on Wed 7 Apr or Thu 8 Apr" },
+
+  { n:14, title:"Student Presentations", lecture:"2027-04-14", tutorial:"2027-04-15",
+    q:"What did you see in the city?",
+    about:"The final week belongs to you. Student presentations take place in both the lecture and the tutorial.",
+    ideas:[], places:[], task:"Student presentations.", readings:[]}
+];
+
+/* Change each "due" line when you have a date. */
+const TASKS = [
+  { pc:30, c:"#F7B24A", title:"Tutorial presentation and discussion", due:"Date to be announced",
+    help:"Assignments are introduced in the <a href='#week-2'>Week 2 tutorial</a>." },
+  { pc:30, c:"#5FB6E5", title:"Photo essay", due:"Date to be announced",
+    help:"A research-creation project. Start with <a href='#week-7'>Week 7</a> on visual methods and <a href='#week-8'>Week 8</a> on field observation." },
+  { pc:40, c:"#E58FBF", title:"Video and reflexive essay", due:"Date to be announced",
+    help:"A research-creation project. <a href='#week-7'>Week 7</a> covers film and the city, and <a href='#week-11'>Week 11</a> covers storytelling." }
+];
+
+const ESSENTIAL = [
+  {a:"Clarke, David B. (ed.)", t:"<i>The Cinematic City</i>", d:"London; New York: Routledge, 1997"},
+  {a:"Miles, Malcolm, Tim Hall & Iain Borden (eds.)", t:"<i>The City Cultures Reader</i>", d:"London and New York: Routledge, 2004"}
+];
+
+const FURTHER = [
+  {a:"Bauer, Jenny & Robert Fischer (eds.)", t:"<i>Perspectives on Henri Lefebvre: Theory, Practices and (Re)readings</i>", d:"Berlin, Boston: De Gruyter Oldenbourg, 2019"},
+  {a:"Borden, Iain, Joe Kerr, Jane Rendell & Alicia Pivaro (eds.)", t:"<i>The Unknown City: Contesting Architecture and Social Space</i>", d:"Cambridge and London: The MIT Press, 2001"},
+  {a:"Boyer, M. Christine", t:"<i>The City of Collective Memory: Its Historical Imagery and Architectural Entertainments</i>", d:"Cambridge and London: The MIT Press, 1996"},
+  {a:"Castells, Manuel (ed. Ida Susser)", t:"<i>The Castells Reader on Cities and Social Theory</i>", d:"Oxford: Blackwell, 2002"},
+  {a:"Fyfe, Nicholas", t:"<i>Images of the Street: Planning, Identity and Control in Public Space</i>", d:"London and New York: Routledge, 1998"},
+  {a:"Hannigan, John", t:"<i>Fantasy City: Pleasure and Profit in the Postmodern Metropolis</i>", d:"London and New York: Routledge, 1998"},
+  {a:"Jewson, Nick & Susanne MacGregor", t:"<i>Transforming Cities</i>", d:"London: Routledge, 1997"},
+  {a:"LeGates, Richard T. & Frederic Stout (eds.)", t:"<i>The City Reader</i>", d:"London and New York: Routledge, 1997"},
+  {a:"Lu, Tracey Lie-Dan", t:"<i>The Management of Cultural Heritage in Hong Kong</i>", d:"Hong Kong Institute of Asia-Pacific Studies, CUHK, 2003"},
+  {a:"Mathews, Gordon & T. L. Lui", t:"<i>Consuming Hong Kong</i>", d:"Hong Kong University Press, 2001"},
+  {a:"Rose, Gillian", t:"<i>Visual Methodologies: An Introduction to Research with Visual Materials</i>", d:"London: Sage, 2016"},
+  {a:"Sassen, Saskia", t:"<i>Cities in a World Economy</i>", d:"Thousand Oaks, London and New Delhi: Pine Forge Press, 2006"},
+  {a:"Shelton, Barrie", t:"<i>The Making of Hong Kong: From Vertical to Volumetric</i>", d:"London: Routledge, 2011"},
+  {a:"Stevenson, Deborah", t:"<i>Cities and Urban Cultures</i>", d:"Maidenhead: Open University Press, 2003"},
+  {a:"Twombly, Robert", t:"<i>Power and Style: A Critique of Twentieth Century Architecture in the United States</i>", d:"New York: Hill and Wang, 1995"}
+];
+
+const ABOUT = {
+  text:[
+    "One of the pressing challenges of the 21st century is to understand the cultural dynamics of contemporary urban life. This course reviews the historical origins of urban studies.",
+    "By looking at the cultural experience and mediations of urban life throughout modernity and postmodernity, it explores how cultural formations and urban experience can be connected to city planning, building and development, as well as to urban governance.",
+    "The course also introduces methods of visual ethnography. Through practice-led learning, such as producing a photo essay and an ethnographic video, it promotes a reflexive understanding of the critical use of media in conducting and disseminating cultural and social knowledge."],
+  aims:[
+    "A basic knowledge of different perspectives for understanding cities",
+    "Analytical frameworks for analyzing different forms of urban culture",
+    "Visual and sensory ethnographic methods for researching and analyzing urban culture"],
+  outcomes:[
+    "Identify and describe the key theoretical approaches for understanding urban cultures",
+    "Relate those approaches to current urban issues and questions",
+    "Analyze representations of urban culture in popular culture",
+    "Produce pictorial media and moving images that represent city cultures"],
+  facts:[["Course code","CUS3322"],["Recommended study year","3–4"],["Credits","3"],["Contact hours","3"],["Format","Lecture and tutorial"],["Category in major","Elective"],["Prerequisites","None"],["Co-requisites","None"],["Exclusions","None"]]
+};
+
+/* =====================================================================
+   SITE CODE: no need to edit below this line.
+   ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const COLORS = ["#F2836B","#F7B24A","#F4D35E","#7CCB92","#5FB6E5","#8F9CF0","#E58FBF"];
+const color = w => w.off ? "#8CCB8A" : COLORS[(w.n - 1) % 7];
+const utc = iso => new Date(iso + "T00:00:00Z");
+const fmt = (iso, long) => utc(iso).toLocaleDateString("en-GB", long
+  ? {weekday:"long", day:"numeric", month:"long", timeZone:"UTC"}
+  : {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"});
+
+/* Hong Kong date and hour, wherever the student is */
+const now = new Date();
+const today = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Hong_Kong", year:"numeric", month:"2-digit", day:"2-digit"}).format(now);
+const hour = +new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Hong_Kong", hour:"2-digit", hourCycle:"h23"}).format(now);
+
+const sessions = WEEKS.flatMap(w => [
+  w.lecture && {w, kind:"Lecture", date:w.lecture},
+  w.tutorial && {w, kind:"Tutorial", date:w.tutorial}
+].filter(Boolean)).sort((a, b) => a.date < b.date ? -1 : 1);
+const next = sessions.find(s => s.date >= today);
+const defaultWeek = next ? next.w.n : WEEKS[WEEKS.length - 1].n;
+
+/* Reading ticks */
+let done = {};
+try { done = JSON.parse(localStorage.getItem("cus3322-read")) || {}; } catch (e) {}
+const allIds = WEEKS.flatMap(w => (w.readings || []).map((r, i) => `w${w.n}-${i}`));
+function progress(){
+  const k = allIds.filter(id => done[id]).length;
+  document.querySelectorAll("[data-count]").forEach(el => el.textContent = `${k} of ${allIds.length} weekly readings done`);
+  $("ring").style.strokeDashoffset = 100 - 100 * k / allIds.length;
+  $("ring").style.opacity = k ? 1 : 0;
+}
+document.addEventListener("change", e => {
+  const id = e.target.dataset.r;
+  if (!id) return;
+  done[id] = e.target.checked;
+  try { localStorage.setItem("cus3322-read", JSON.stringify(done)); } catch (err) {}
+  document.querySelectorAll(`[data-r="${id}"]`).forEach(c => c.checked = done[id]);
+  progress();
+});
+
+const book = r => `<span class="bk">${r.a}. ${r.t}${r.d ? `<small>${r.d}</small>` : ""}</span>`;
+const readingList = w => `<ul class="group">${w.readings.map((r, i) => {
+  const id = `w${w.n}-${i}`;
+  return `<li><div style="flex:1"><label class="read"><input type="checkbox" data-r="${id}" ${done[id] ? "checked" : ""}>${book(r)}</label>${
+    r.u ? `<a href="${r.u}" target="_blank" rel="noopener" style="display:inline-block;margin:6px 0 0 37px">Open the paper</a>` : ""}</div></li>`;
+}).join("")}</ul>`;
+
+/* Skyline */
+const HEIGHTS = [92,128,150,108,0,158,120,84,104,138,96,116,0,146];
+function tower(w, i){
+  if (w.off) return `<svg viewBox="0 0 60 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="tower">
+    <path d="M18 200v-22M42 200v-16" stroke="#6B4A34" stroke-width="4"/><circle cx="18" cy="166" r="15" fill="#4FA56B"/><circle cx="42" cy="176" r="12" fill="#6CBF7E"/><rect y="194" width="60" height="6" fill="#4FA56B"/></g></svg>`;
+  const top = 200 - HEIGHTS[i % 14], c = color(w), step = i % 2;
+  const roof = step ? top - 14 : top;
+  let s = `<rect x="7" y="${top}" width="46" height="${200 - top}" fill="${c}"/>`;
+  if (step) s += `<rect x="16" y="${roof}" width="28" height="15" fill="${c}"/>`;
+  for (let y = top + 9, r = 0; y < 192; y += 12, r++)
+    [13, 26, 39].forEach((x, k) => s += `<rect class="win ${(i * 7 + r * 5 + k * 3) % 4 < 2 ? "lit" : ""}" x="${x}" y="${y}" width="8" height="6"/>`);
+  if (w.tutorial) s += `<path d="M30 ${roof}v-24" stroke="#fff" stroke-width="2"/><path d="M31 ${roof - 24}l15 5-15 6z" fill="#E0312F"/>`;
+  return `<svg viewBox="0 0 60 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="tower">${s}</g></svg>`;
+}
+$("hero").classList.add(hour >= 7 && hour < 17 ? "day" : hour === 6 || hour === 17 || hour === 18 ? "dusk" : "night");
+$("sky").innerHTML = WEEKS.map((w, i) => `<a href="#week-${w.n}" style="--i:${i}" ${w.n === defaultWeek ? 'aria-current="true"' : ""}
+  aria-label="Week ${w.n}: ${w.title}${w.tutorial ? ", with tutorial" : ""}">${tower(w, i)}<b><span>${w.n}</span></b></a>`).join("");
+setTimeout(() => $("hero").classList.remove("rise"), 1800);
+
+/* Next class */
+function renderNext(){
+  if (!next) {
+    $("next").innerHTML = `<h2>Next class</h2><p class="big">That’s the end of term</p><p>All classes are finished. The weekly topics and readings are still here.</p>
+      <div class="btns"><a class="btn main" href="#weeks">Look back at the weeks</a></div>`;
+    return;
+  }
+  const d = Math.round((utc(next.date) - utc(today)) / 864e5);
+  const when = d === 0 ? "Today" : d === 1 ? "Tomorrow" : `In ${d} days`;
+  $("next").innerHTML = `<h2>Next class</h2><p class="big">${when}</p>
+    <p><strong>${next.kind}, ${fmt(next.date, true)}</strong></p><p>Week ${next.w.n}: ${next.w.title}</p>
+    <div class="btns"><a class="btn main" href="#week-${next.w.n}">Open week ${next.w.n}</a><button class="btn" id="ics">Add class dates to calendar</button></div>`;
+  $("ics").onclick = () => {
+    const day = iso => iso.replace(/-/g, "");
+    const after = iso => new Date(+utc(iso) + 864e5).toISOString().slice(0, 10);
+    const esc = s => s.replace(/([,;\\])/g, "\\$1");
+    const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+    const text = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CUS3322//City Cultures//EN",
+      ...sessions.flatMap(s => ["BEGIN:VEVENT",`UID:${s.date}-${s.kind}@cus3322`,`DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${day(s.date)}`,`DTEND;VALUE=DATE:${day(after(s.date))}`,
+        `SUMMARY:${esc(`CUS3322 ${s.kind}, week ${s.w.n}`)}`,`DESCRIPTION:${esc(s.w.title)}`,"END:VEVENT"]),
+      "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], {type:"text/calendar"}));
+    a.download = "CUS3322-dates.ics";
+    document.body.append(a); a.click(); a.remove();
+  };
+}
+renderNext();
+
+/* Week list and detail */
+$("weeklist").innerHTML = WEEKS.map(w => `<a class="row" href="#week-${w.n}" data-n="${w.n}" style="--c:${color(w)}">
+  <span class="num">${w.n}</span><span class="t">${w.title}<small>${w.off || fmt(w.lecture)}</small></span>${w.tutorial ? '<span class="tag">Tutorial</span>' : ""}</a>`).join("");
+
+function weekHTML(n){
+  const i = WEEKS.findIndex(w => w.n === n), w = WEEKS[i], prev = WEEKS[i - 1], nxt = WEEKS[i + 1];
+  const pager = `<div class="pager">${prev ? `<a class="btn" href="#week-${prev.n}">Week ${prev.n}</a>` : "<span></span>"}${nxt ? `<a class="btn" href="#week-${nxt.n}">Week ${nxt.n}</a>` : ""}</div>`;
+  const head = `<div class="top" style="--c:${color(w)}"><p>Week ${w.n}</p><h2>${w.title}</h2><p class="q">${w.off || w.q}</p></div>`;
+  if (w.off) return `${head}<div class="body"><p>Use the break to catch up on readings or work on your projects.</p><div class="btns"><a class="btn main" href="#readings">See all readings</a></div>${pager}</div>`;
+  const chips = (title, list) => list.length ? `<h3>${title}</h3><ul class="chips">${list.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+  return `${head}<div class="body">
+    <ul class="group">
+      <li class="kv"><span>Lecture</span><span>${fmt(w.lecture, true)}</span></li>
+      <li class="kv"><span>Tutorial</span><span>${w.tutorial ? fmt(w.tutorial, true) : "None this week"}</span></li>
+      ${w.note ? `<li class="kv"><span>Note</span><span>${w.note}</span></li>` : ""}
+    </ul>
+    <p>${w.about}</p>
+    ${chips("Key ideas", w.ideas)}
+    ${chips("Places and cases", w.places)}
+    ${w.task ? `<h3>In the tutorial</h3><div class="group"><div class="row">${w.task}</div></div>` : ""}
+    <h3>Readings</h3>${w.readings.length ? readingList(w) : '<div class="group"><div class="row">No set reading this week.</div></div>'}
+    ${pager}</div>`;
+}
+
+/* Assignments, readings, about */
+document.querySelectorAll("[data-bar]").forEach(b => b.innerHTML = TASKS.map(t => `<span style="width:${t.pc}%;background:${t.c}">${t.pc}%</span>`).join(""));
+$("tasks").innerHTML = TASKS.map(t => `<article class="task" style="--c:${t.c}"><span class="pc">${t.pc}%</span><h2>${t.title}</h2><p>${t.help}</p><p class="small">Due: ${t.due}</p></article>`).join("");
+function renderWeekly(){
+  $("p-week").innerHTML = WEEKS.filter(w => w.readings && w.readings.length).map(w => `<h2 class="h">Week ${w.n}: ${w.title}</h2>${readingList(w)}`).join("");
+}
+renderWeekly();
+const plainList = list => `<ul class="group" style="margin-top:16px">${list.map(r => `<li>${book(r)}</li>`).join("")}</ul>`;
+$("p-req").innerHTML = plainList(ESSENTIAL);
+$("p-more").innerHTML = plainList(FURTHER);
+$("seg").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $("seg").querySelectorAll("button").forEach(x => { x.setAttribute("aria-pressed", x === b); $(x.dataset.p).hidden = x !== b; });
+};
+const rows = list => `<ul class="group">${list.map(x => `<li>${x}</li>`).join("")}</ul>`;
+$("about").innerHTML = `<div class="prose">${ABOUT.text.map(p => `<p>${p}</p>`).join("")}</div>
+  <h2 class="h">What the course gives you</h2>${rows(ABOUT.aims)}
+  <h2 class="h">What you’ll be able to do</h2>${rows(ABOUT.outcomes)}
+  <h2 class="h">Course facts</h2><ul class="group">${ABOUT.facts.map(f => `<li class="kv"><span>${f[0]}</span><span>${f[1]}</span></li>`).join("")}</ul>`;
+progress();
+
+/* Navigation: every tab and week has its own link, e.g. #readings or #week-8 */
+const VIEWS = ["home","weeks","assignments","readings","about"];
+const wide = matchMedia("(min-width:960px)");
+const sheet = $("sheet");
+let current = null;
+function route(){
+  const h = location.hash.slice(1) || "home";
+  const m = h.match(/^week-(\d+)$/);
+  const n = m && WEEKS.some(w => w.n === +m[1]) ? +m[1] : 0;
+  const view = n ? "weeks" : VIEWS.includes(h) ? h : "home";
+  if (view !== current) {
+    VIEWS.forEach(v => $("v-" + v).hidden = v !== view);
+    document.querySelectorAll(".tabs a").forEach(a => a.hash === "#" + view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    scrollTo(0, 0);
+    if (current !== null) $("v-" + view).querySelector("h1").focus({preventScroll:true});
+    current = view;
+  }
+  if (view === "home") {
+    const a = $("sky").querySelector("[aria-current]");
+    if (a) $("sky").scrollLeft = a.offsetLeft - $("sky").offsetLeft - 110;
+  }
+  const shown = n || (wide.matches ? defaultWeek : 0);
+  $("weeklist").querySelectorAll("a").forEach(a => +a.dataset.n === shown ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  if (wide.matches) {
+    if (sheet.open) sheet.close();
+    if (view === "weeks") { $("pane").innerHTML = weekHTML(shown); $("pane").scrollTop = 0; }
+  } else if (n) {
+    $("sheetbody").innerHTML = weekHTML(n);
+    if (!sheet.open) sheet.showModal();
+    $("sheetbody").scrollTop = 0;
+  } else if (sheet.open) sheet.close();
+}
+addEventListener("hashchange", route);
+wide.addEventListener("change", route);
+$("close").onclick = () => sheet.close();
+sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener("close", () => { if (!wide.matches && /^#week-/.test(location.hash)) location.hash = "weeks"; });
+/* Swipe down from the top of the sheet to close it */
+let y0 = null;
+sheet.addEventListener("touchstart", e => { y0 = $("sheetbody").scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive:true});
+sheet.addEventListener("touchend", e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 110) sheet.close(); });
+route();
+</script>
+</body>
+</html>
